@@ -9,7 +9,7 @@
     <packaging>jar</packaging>
     <name>BlazingCache :: Site skin</name>
     <properties>
-        <libs.spotbugsmaven>3.1.8</libs.spotbugsmaven>
+        <libs.spotbugsmaven>4.9.8.5</libs.spotbugsmaven>
     </properties>
     <build>
         <resources>

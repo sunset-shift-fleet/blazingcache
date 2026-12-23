@@ -15,6 +15,7 @@
  */
 package blazingcache.jcache;
 
+import java.io.Serial;
 import java.io.Serializable;
 import javax.cache.management.CacheStatisticsMXBean;
 
@@ -25,6 +26,7 @@ import javax.cache.management.CacheStatisticsMXBean;
  */
 public class BlazingCacheStatisticsMXBean<K, V> implements CacheStatisticsMXBean, Serializable {
 
+    @Serial
     private static final long serialVersionUID = 1200L;
     private final transient BlazingCacheCache<K, V> cache;
 

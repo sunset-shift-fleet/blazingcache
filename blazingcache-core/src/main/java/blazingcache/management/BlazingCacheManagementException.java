@@ -15,6 +15,8 @@
  */
 package blazingcache.management;
 
+import java.io.Serial;
+
 /**
  * Used to model a (runtime) error on initializing MBeanServer neeed to publish
  * Blazing cache statistics and status MBeans.
@@ -28,6 +30,7 @@ public class BlazingCacheManagementException extends RuntimeException {
     /**
      *
      */
+    @Serial
     private static final long serialVersionUID = 1L;
 
     public BlazingCacheManagementException(final String message) {

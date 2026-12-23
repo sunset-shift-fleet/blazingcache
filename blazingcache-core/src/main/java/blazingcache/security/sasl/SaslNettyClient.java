@@ -160,22 +160,18 @@ public class SaslNettyClient {
         public void handle(Callback[] callbacks) throws
             UnsupportedCallbackException {
             for (Callback callback : callbacks) {
-                if (callback instanceof NameCallback) {
-                    NameCallback nc = (NameCallback) callback;
+                if (callback instanceof NameCallback nc) {
                     nc.setName(nc.getDefaultName());
                 } else {
-                    if (callback instanceof PasswordCallback) {
-                        PasswordCallback pc = (PasswordCallback) callback;
+                    if (callback instanceof PasswordCallback pc) {
                         if (password != null) {
                             pc.setPassword(this.password.toCharArray());
                         }
                     } else {
-                        if (callback instanceof RealmCallback) {
-                            RealmCallback rc = (RealmCallback) callback;
+                        if (callback instanceof RealmCallback rc) {
                             rc.setText(rc.getDefaultText());
                         } else {
-                            if (callback instanceof AuthorizeCallback) {
-                                AuthorizeCallback ac = (AuthorizeCallback) callback;
+                            if (callback instanceof AuthorizeCallback ac) {
                                 String authid = ac.getAuthenticationID();
                                 String authzid = ac.getAuthorizationID();
                                 if (authid.equals(authzid)) {
@@ -244,12 +240,12 @@ public class SaslNettyClient {
             for (Callback callback : callbacks) {
                 if (callback instanceof RealmChoiceCallback) {
                     continue;
-                } else if (callback instanceof NameCallback) {
-                    nc = (NameCallback) callback;
-                } else if (callback instanceof PasswordCallback) {
-                    pc = (PasswordCallback) callback;
-                } else if (callback instanceof RealmCallback) {
-                    rc = (RealmCallback) callback;
+                } else if (callback instanceof NameCallback nameCallback) {
+                    nc = nameCallback;
+                } else if (callback instanceof PasswordCallback passwordCallback) {
+                    pc = passwordCallback;
+                } else if (callback instanceof RealmCallback realmCallback) {
+                    rc = realmCallback;
                 } else {
                     throw new UnsupportedCallbackException(callback,
                         "handle: Unrecognized SASL client callback");

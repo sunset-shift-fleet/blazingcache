@@ -1211,9 +1211,9 @@ public class BlazingCacheCache<K, V> implements Cache<K, V> {
     }
 
     private void closeCustomization(Object object) {
-        if (object != null && object instanceof AutoCloseable) {
+        if (object != null && object instanceof AutoCloseable closeable) {
             try {
-                ((AutoCloseable) object).close();
+                closeable.close();
             } catch (Exception suppress) {
                 LOG.log(Level.SEVERE, "error while closing customization " + object, suppress);
             }
