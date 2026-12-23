@@ -136,12 +136,12 @@ final class BlazingCacheCacheEntryListenerWrapper<K, V> implements AutoCloseable
     @Override
     public void close() throws Exception {
         try {
-            if (listener != null && listener instanceof AutoCloseable) {
-                ((AutoCloseable) listener).close();
+            if (listener != null && listener instanceof AutoCloseable closeable) {
+                closeable.close();
             }
         } finally {
-            if (filter != null && filter instanceof AutoCloseable) {
-                ((AutoCloseable) filter).close();
+            if (filter != null && filter instanceof AutoCloseable closeable1) {
+                closeable1.close();
             }
         }
     }

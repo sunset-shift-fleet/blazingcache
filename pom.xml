@@ -63,8 +63,8 @@
     </issueManagement>    
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <maven.compiler.source>1.8</maven.compiler.source>
-        <maven.compiler.target>1.8</maven.compiler.target>        
+        <maven.compiler.source>17</maven.compiler.source>
+        <maven.compiler.target>17</maven.compiler.target>        
         <libs.netty4>4.1.20.Final</libs.netty4>
         <libs.netty4.tcnative>2.0.7.Final</libs.netty4.tcnative>
         <libs.servletapi>3.1.0</libs.servletapi>
@@ -74,8 +74,8 @@
         <libs.curator>2.8.0</libs.curator>
         <libs.jcipi-annotations>1.0</libs.jcipi-annotations> 
         <libs.spotbugsannotations>3.1.0</libs.spotbugsannotations>
-        <libs.spotbugsmaven>3.1.8</libs.spotbugsmaven>   
-        <libs.jacoco>0.8.2</libs.jacoco>   
+        <libs.spotbugsmaven>4.9.8.5</libs.spotbugsmaven>   
+        <libs.jacoco>0.8.16</libs.jacoco>   
     </properties>  
     <dependencies>
         <dependency>
@@ -167,7 +167,7 @@
                     <plugin>
                         <groupId>org.apache.maven.plugins</groupId>
                         <artifactId>maven-compiler-plugin</artifactId>
-                        <version>3.8.0</version>
+                        <version>3.16.0</version>
                         <configuration>
                             <encoding>${project.build.sourceEncoding}</encoding>
                         </configuration>
@@ -186,9 +186,9 @@
                         <version>4.3.0</version>
                         <dependencies>
                             <dependency>
-                                <groupId>javax.xml.bind</groupId>
-                                <artifactId>jaxb-api</artifactId>
-                                <version>2.3.1</version>
+                                <groupId>jakarta.xml.bind</groupId>
+                                <artifactId>jakarta.xml.bind-api</artifactId>
+                                <version>2.3.3</version>
                             </dependency>
                         </dependencies>
                     </plugin>
@@ -225,7 +225,7 @@
                     <plugin>
                         <groupId>org.apache.maven.plugins</groupId>
                         <artifactId>maven-compiler-plugin</artifactId>
-                        <version>3.8.0</version>
+                        <version>3.16.0</version>
                         <configuration>
                             <encoding>${project.build.sourceEncoding}</encoding>
                         </configuration>

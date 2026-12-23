@@ -91,40 +91,36 @@ public class MessageUtils {
     private static void writeEncodedSimpleValue(ByteBuf encoded, Object o) {
         if (o == null) {
             encoded.writeByte(OPCODE_NULL_VALUE);
-        } else if (o instanceof String) {
+        } else if (o instanceof String string1) {
             encoded.writeByte(OPCODE_STRING_VALUE);
-            writeUTF8String(encoded, (String) o);
-        } else if (o instanceof RawString) {
+            writeUTF8String(encoded, string1);
+        } else if (o instanceof RawString string) {
             encoded.writeByte(OPCODE_STRING_VALUE);
-            writeUTF8String(encoded, ((RawString) o).toString());
-        } else if (o instanceof Integer) {
+            writeUTF8String(encoded, string.toString());
+        } else if (o instanceof Integer integer) {
             encoded.writeByte(OPCODE_INT_VALUE);
-            encoded.writeInt((Integer) o);
-        } else if (o instanceof Long) {
+            encoded.writeInt(integer);
+        } else if (o instanceof Long long1) {
             encoded.writeByte(OPCODE_LONG_VALUE);
-            encoded.writeLong((Long) o);
-        } else if (o instanceof Set) {
-            Set set = (Set) o;
+            encoded.writeLong(long1);
+        } else if (o instanceof Set set) {
             encoded.writeByte(OPCODE_SET_VALUE);
             encoded.writeInt(set.size());
             for (Object o2 : set) {
                 writeEncodedSimpleValue(encoded, o2);
             }
-        } else if (o instanceof List) {
-            List set = (List) o;
+        } else if (o instanceof List set) {
             encoded.writeByte(OPCODE_LIST_VALUE);
             encoded.writeInt(set.size());
             for (Object o2 : set) {
                 writeEncodedSimpleValue(encoded, o2);
             }
 
-        } else if (o instanceof byte[]) {
-            byte[] set = (byte[]) o;
+        } else if (o instanceof byte[] set) {
             encoded.writeByte(OPCODE_BYTEARRAY_VALUE);
             encoded.writeInt(set.length);
             encoded.writeBytes(set);
-        } else if (o instanceof Map) {
-            Map set = (Map) o;
+        } else if (o instanceof Map set) {
             encoded.writeByte(OPCODE_MAP_VALUE);
             encoded.writeInt(set.size());
             for (Map.Entry entry : (Iterable<Entry>) set.entrySet()) {

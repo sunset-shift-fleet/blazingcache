@@ -67,13 +67,11 @@ public class RawString implements Comparable<RawString> {
         if (obj == null) {
             return false;
         }
-        if (obj instanceof RawString) {
-            final RawString other = (RawString) obj;
+        if (obj instanceof RawString other) {
             return (this.hashcode == other.hashcode)
                 && Arrays.equals(this.data, other.data);
         }
-        if (obj instanceof Boolean) {
-            boolean b = (Boolean) obj;
+        if (obj instanceof Boolean b) {
             return b ? Arrays.equals(this.data, TRUE) : Arrays.equals(this.data, FALSE);
         }
         String otherString = obj.toString();

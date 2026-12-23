@@ -168,22 +168,18 @@ public class SaslNettyServer {
         public void handle(Callback[] callbacks) throws
             UnsupportedCallbackException {
             for (Callback callback : callbacks) {
-                if (callback instanceof NameCallback) {
-                    NameCallback nc = (NameCallback) callback;
+                if (callback instanceof NameCallback nc) {
                     nc.setName(nc.getDefaultName());
                 } else {
-                    if (callback instanceof PasswordCallback) {
-                        PasswordCallback pc = (PasswordCallback) callback;
+                    if (callback instanceof PasswordCallback pc) {
                         if (password != null) {
                             pc.setPassword(this.password.toCharArray());
                         }
                     } else {
-                        if (callback instanceof RealmCallback) {
-                            RealmCallback rc = (RealmCallback) callback;
+                        if (callback instanceof RealmCallback rc) {
                             rc.setText(rc.getDefaultText());
                         } else {
-                            if (callback instanceof AuthorizeCallback) {
-                                AuthorizeCallback ac = (AuthorizeCallback) callback;
+                            if (callback instanceof AuthorizeCallback ac) {
                                 String authid = ac.getAuthenticationID();
                                 String authzid = ac.getAuthorizationID();
                                 if (authid.equals(authzid)) {
@@ -228,12 +224,12 @@ public class SaslNettyServer {
             AuthorizeCallback ac = null;
 
             for (Callback callback : callbacks) {
-                if (callback instanceof AuthorizeCallback) {
-                    ac = (AuthorizeCallback) callback;
-                } else if (callback instanceof NameCallback) {
-                    nc = (NameCallback) callback;
-                } else if (callback instanceof PasswordCallback) {
-                    pc = (PasswordCallback) callback;
+                if (callback instanceof AuthorizeCallback authorizeCallback) {
+                    ac = authorizeCallback;
+                } else if (callback instanceof NameCallback nameCallback) {
+                    nc = nameCallback;
+                } else if (callback instanceof PasswordCallback passwordCallback) {
+                    pc = passwordCallback;
                 } else if (callback instanceof RealmCallback) {
                     continue; // realm is ignored
                 } else {
@@ -320,14 +316,14 @@ public class SaslNettyServer {
 
         public void handle(Callback[] callbacks) throws UnsupportedCallbackException {
             for (Callback callback : callbacks) {
-                if (callback instanceof NameCallback) {
-                    handleNameCallback((NameCallback) callback);
-                } else if (callback instanceof PasswordCallback) {
-                    handlePasswordCallback((PasswordCallback) callback);
-                } else if (callback instanceof RealmCallback) {
-                    handleRealmCallback((RealmCallback) callback);
-                } else if (callback instanceof AuthorizeCallback) {
-                    handleAuthorizeCallback((AuthorizeCallback) callback);
+                if (callback instanceof NameCallback nameCallback) {
+                    handleNameCallback(nameCallback);
+                } else if (callback instanceof PasswordCallback passwordCallback) {
+                    handlePasswordCallback(passwordCallback);
+                } else if (callback instanceof RealmCallback realmCallback) {
+                    handleRealmCallback(realmCallback);
+                } else if (callback instanceof AuthorizeCallback authorizeCallback) {
+                    handleAuthorizeCallback(authorizeCallback);
                 }
             }
         }

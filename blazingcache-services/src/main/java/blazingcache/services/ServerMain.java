@@ -27,7 +27,7 @@ import java.io.FileReader;
 import java.io.InputStreamReader;
 import java.io.Reader;
 import java.nio.charset.StandardCharsets;
-import java.nio.file.Paths;
+import java.nio.file.Path;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -59,7 +59,7 @@ public class ServerMain implements AutoCloseable {
 
     public ServerMain(Properties configuration) {
         this.configuration = configuration;
-        this.pidFileLocker = new PidFileLocker(Paths.get(System.getProperty("user.dir", ".")).toAbsolutePath());
+        this.pidFileLocker = new PidFileLocker(Path.of(System.getProperty("user.dir", ".")).toAbsolutePath());
     }
     private volatile AtomicBoolean closeCalled = new AtomicBoolean(false);
 

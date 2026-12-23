@@ -35,10 +35,7 @@ public class StandardKeySerializer implements Serializer<Object, String, String>
 
     @Override
     public String serialize(Object value) {
-        if (value instanceof String) {
-            // BlazingCache is made for string keys!
-            // if you are not using strings then implement a custom serializer
-            String key = (String) value;
+        if (value instanceof String key) {
             if (!key.startsWith("$")) {
                 return key;
             }
